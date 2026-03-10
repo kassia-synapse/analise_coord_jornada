@@ -4,24 +4,26 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Diagnóstico de Perfil — Mohana</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #0f0e0c;
     --surface: #1a1815;
+    --surface2: #201e1a;
     --border: #2e2b26;
     --accent: #c9a84c;
-    --accent-soft: rgba(201,168,76,0.12);
+    --accent-soft: rgba(201,168,76,0.10);
     --green: #6fcf97;
-    --green-soft: rgba(111,207,151,0.1);
+    --green-soft: rgba(111,207,151,0.09);
     --red: #eb8a8a;
-    --red-soft: rgba(235,138,138,0.1);
+    --red-soft: rgba(235,138,138,0.09);
+    --blue: #7eb8d4;
+    --blue-soft: rgba(126,184,212,0.09);
     --text: #e8e2d8;
     --muted: #7a7468;
+    --muted2: #9e9587;
   }
-
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-
+  * { margin:0; padding:0; box-sizing:border-box; }
   body {
     background: var(--bg);
     color: var(--text);
@@ -30,24 +32,17 @@
     min-height: 100vh;
     padding: 48px 32px;
   }
-
-  .page {
-    max-width: 860px;
-    margin: 0 auto;
-  }
+  .page { max-width: 900px; margin: 0 auto; }
 
   /* HEADER */
   .header {
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
-    margin-bottom: 56px;
-    padding-bottom: 32px;
+    margin-bottom: 52px;
+    padding-bottom: 28px;
     border-bottom: 1px solid var(--border);
   }
-
-  .header-left {}
-
   .label-small {
     font-size: 10px;
     letter-spacing: 0.2em;
@@ -55,22 +50,24 @@
     color: var(--accent);
     margin-bottom: 10px;
   }
-
   h1 {
     font-family: 'Playfair Display', serif;
-    font-size: 42px;
+    font-size: 40px;
     font-weight: 400;
-    line-height: 1.1;
     color: #f0ece4;
+    line-height: 1.1;
   }
-
+  .header-sub {
+    font-size: 13px;
+    color: var(--muted2);
+    margin-top: 6px;
+  }
   .header-meta {
     text-align: right;
     font-size: 12px;
     color: var(--muted);
-    line-height: 1.8;
+    line-height: 2;
   }
-
   .org-tag {
     display: inline-block;
     background: var(--accent-soft);
@@ -81,240 +78,174 @@
     text-transform: uppercase;
     padding: 4px 12px;
     border-radius: 2px;
-    margin-bottom: 8px;
+    margin-bottom: 6px;
   }
 
-  /* GRID */
-  .grid-2 {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 24px;
-    margin-bottom: 24px;
+  /* SECTION HEADER */
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 40px 0 16px;
+  }
+  .section-header .line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+  .section-header span {
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--muted);
+    white-space: nowrap;
   }
 
-  .grid-3 {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    gap: 16px;
-    margin-bottom: 24px;
-  }
+  /* GRIDS */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-bottom: 20px; }
 
   /* CARDS */
   .card {
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 4px;
-    padding: 28px;
+    padding: 24px 26px;
+    animation: fadeUp 0.6s ease both;
   }
-
   .card-title {
     font-size: 10px;
     letter-spacing: 0.18em;
     text-transform: uppercase;
     color: var(--muted);
-    margin-bottom: 20px;
-  }
-
-  /* RADAR CARD */
-  .radar-card {
-    grid-column: span 2;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-
-  canvas#radar {
-    margin-top: 8px;
-  }
-
-  /* SCORE BARS */
-  .score-item {
     margin-bottom: 18px;
   }
 
-  .score-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 6px;
-  }
+  /* RADAR */
+  .radar-card { grid-column: span 2; display:flex; flex-direction:column; align-items:center; }
 
-  .score-label {
-    font-size: 13px;
-    color: var(--text);
-  }
-
-  .score-value {
-    font-family: 'Playfair Display', serif;
-    font-size: 20px;
-    color: var(--accent);
-  }
-
-  .bar-track {
-    height: 3px;
-    background: var(--border);
-    border-radius: 2px;
-    overflow: hidden;
-  }
-
-  .bar-fill {
-    height: 100%;
-    border-radius: 2px;
-    transition: width 1.2s cubic-bezier(.16,1,.3,1);
-  }
-
+  /* SCORE BARS */
+  .score-item { margin-bottom: 16px; }
+  .score-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; }
+  .score-label { font-size: 12.5px; color: var(--text); }
+  .score-context { font-size: 10px; color: var(--muted); margin-top: 2px; }
+  .score-value { font-family: 'Playfair Display', serif; font-size: 19px; color: var(--accent); }
+  .bar-track { height: 3px; background: var(--border); border-radius: 2px; overflow:hidden; }
+  .bar-fill { height:100%; border-radius:2px; transition: width 1.2s cubic-bezier(.16,1,.3,1); }
   .bar-fill.strong { background: var(--green); }
   .bar-fill.mid { background: var(--accent); }
   .bar-fill.weak { background: var(--red); }
 
   /* PILLS */
-  .pill-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
+  .pill-list { display:flex; flex-wrap:wrap; gap:7px; }
+  .pill { font-size:11px; padding:5px 11px; border-radius:2px; letter-spacing:0.04em; line-height:1.3; }
+  .pill.positive { background: var(--green-soft); border:1px solid rgba(111,207,151,0.25); color: var(--green); }
+  .pill.negative { background: var(--red-soft); border:1px solid rgba(235,138,138,0.25); color: var(--red); }
+  .pill.neutral { background: var(--blue-soft); border:1px solid rgba(126,184,212,0.25); color: var(--blue); }
 
-  .pill {
-    font-size: 11px;
-    padding: 5px 12px;
-    border-radius: 2px;
-    letter-spacing: 0.05em;
-  }
-
-  .pill.positive {
-    background: var(--green-soft);
-    border: 1px solid rgba(111,207,151,0.3);
-    color: var(--green);
-  }
-
-  .pill.negative {
-    background: var(--red-soft);
-    border: 1px solid rgba(235,138,138,0.3);
-    color: var(--red);
-  }
-
-  /* POSITIONING */
-  .position-track {
-    position: relative;
-    height: 6px;
-    background: var(--border);
-    border-radius: 3px;
-    margin: 20px 0 10px;
-  }
-
-  .position-fill {
-    position: absolute;
-    left: 0;
-    height: 100%;
-    border-radius: 3px;
-    background: linear-gradient(90deg, var(--red) 0%, var(--accent) 50%, var(--green) 100%);
-    width: 100%;
-  }
-
-  .position-marker {
-    position: absolute;
-    top: 50%;
-    transform: translate(-50%, -50%);
-    width: 14px;
-    height: 14px;
-    background: var(--text);
-    border-radius: 50%;
-    border: 3px solid var(--bg);
-    box-shadow: 0 0 0 2px var(--accent);
-  }
-
-  .position-labels {
-    display: flex;
-    justify-content: space-between;
-    font-size: 10px;
-    color: var(--muted);
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-  }
-
-  /* QUOTE BLOCK */
+  /* QUOTE */
   .quote-block {
     border-left: 2px solid var(--accent);
-    padding: 12px 20px;
+    padding: 10px 16px;
     background: var(--accent-soft);
-    border-radius: 0 4px 4px 0;
-    font-size: 13px;
-    line-height: 1.7;
-    color: #c8bfa8;
-    font-style: italic;
-    margin-top: 16px;
+    border-radius: 0 3px 3px 0;
+    font-size:12.5px;
+    line-height:1.7;
+    color:#c8bfa8;
+    font-style:italic;
+    margin-top:16px;
   }
 
-  /* SECTION TITLES */
-  .section-title {
-    font-family: 'Playfair Display', serif;
-    font-size: 11px;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin-bottom: 16px;
+  /* POSITION TRACK */
+  .position-track {
+    position:relative; height:6px; background:var(--border);
+    border-radius:3px; margin:20px 0 10px;
   }
+  .position-fill {
+    position:absolute; left:0; height:100%; border-radius:3px; width:100%;
+    background: linear-gradient(90deg, var(--red) 0%, var(--accent) 50%, var(--green) 100%);
+  }
+  .position-marker {
+    position:absolute; top:50%;
+    transform:translate(-50%,-50%);
+    width:14px; height:14px;
+    background:var(--text); border-radius:50%;
+    border:3px solid var(--bg);
+    box-shadow:0 0 0 2px var(--accent);
+  }
+  .position-labels { display:flex; justify-content:space-between; font-size:10px; color:var(--muted); letter-spacing:0.08em; text-transform:uppercase; }
 
-  /* RECOMMENDATION BOX */
+  /* REC BOXES */
   .rec-box {
-    display: flex;
-    gap: 16px;
-    align-items: flex-start;
-    padding: 20px;
-    background: var(--green-soft);
-    border: 1px solid rgba(111,207,151,0.2);
-    border-radius: 4px;
-    margin-bottom: 12px;
+    display:flex; gap:14px; align-items:flex-start;
+    padding:18px; background:var(--green-soft);
+    border:1px solid rgba(111,207,151,0.18);
+    border-radius:4px; margin-bottom:10px;
   }
+  .rec-box.warn { background:var(--red-soft); border-color:rgba(235,138,138,0.18); }
+  .rec-icon { font-size:18px; flex-shrink:0; margin-top:2px; }
+  .rec-text { font-size:12.5px; line-height:1.75; color:#c8bfa8; }
+  .rec-text strong { display:block; color:var(--text); font-weight:500; margin-bottom:3px; font-size:13.5px; }
 
-  .rec-box.warn {
-    background: var(--red-soft);
-    border-color: rgba(235,138,138,0.2);
+  /* FLORENCE FRAMEWORK TABLE */
+  .fw-table { width:100%; border-collapse:collapse; }
+  .fw-table th {
+    font-size:10px; letter-spacing:0.15em; text-transform:uppercase;
+    color:var(--muted); padding:0 0 12px; text-align:left; border-bottom:1px solid var(--border);
   }
+  .fw-table th:last-child, .fw-table td:last-child { text-align:center; }
+  .fw-table td {
+    font-size:12px; padding:10px 0 10px;
+    border-bottom:1px solid rgba(46,43,38,0.5);
+    vertical-align:top;
+    color:#c8bfa8;
+    line-height:1.6;
+  }
+  .fw-table td:first-child { font-weight:500; color:var(--text); padding-right:12px; white-space:nowrap; }
+  .fw-table td.dim-note { font-size:11px; color:var(--muted2); }
 
-  .rec-icon {
-    font-size: 20px;
-    flex-shrink: 0;
-    margin-top: 2px;
+  .badge {
+    display:inline-block; font-size:10px;
+    padding:3px 9px; border-radius:2px; letter-spacing:0.06em; font-weight:500;
   }
+  .badge.alto { background:var(--green-soft); border:1px solid rgba(111,207,151,0.3); color:var(--green); }
+  .badge.medio { background:var(--accent-soft); border:1px solid rgba(201,168,76,0.3); color:var(--accent); }
+  .badge.baixo { background:var(--red-soft); border:1px solid rgba(235,138,138,0.3); color:var(--red); }
 
-  .rec-text {
-    font-size: 13px;
-    line-height: 1.7;
-    color: #c8bfa8;
-  }
+  /* CARGO CARD */
+  .cargo-item { display:flex; gap:12px; margin-bottom:14px; align-items:flex-start; }
+  .cargo-dot { width:6px; height:6px; border-radius:50%; background:var(--accent); flex-shrink:0; margin-top:6px; }
+  .cargo-text { font-size:12.5px; line-height:1.7; color:#c8bfa8; }
+  .cargo-text strong { color:var(--text); font-weight:500; }
 
-  .rec-text strong {
-    display: block;
-    color: var(--text);
-    font-weight: 500;
-    margin-bottom: 4px;
-    font-size: 14px;
-  }
+  /* GAP ANALYSIS */
+  .gap-row { display:flex; align-items:stretch; gap:0; margin-bottom:10px; border-radius:4px; overflow:hidden; border:1px solid var(--border); }
+  .gap-label { background:var(--surface2); padding:12px 16px; font-size:12px; font-weight:500; color:var(--text); display:flex; align-items:center; min-width:180px; flex-shrink:0; }
+  .gap-expected { flex:1; padding:12px 16px; font-size:11.5px; color:#a09688; line-height:1.6; border-left:1px solid var(--border); border-right:1px solid var(--border); }
+  .gap-status { padding:12px 16px; display:flex; align-items:center; min-width:80px; justify-content:center; }
 
   footer {
-    margin-top: 56px;
-    padding-top: 24px;
-    border-top: 1px solid var(--border);
-    display: flex;
-    justify-content: space-between;
-    font-size: 11px;
-    color: var(--muted);
-    letter-spacing: 0.08em;
+    margin-top:52px;
+    padding-top:22px;
+    border-top:1px solid var(--border);
+    display:flex;
+    justify-content:space-between;
+    font-size:11px;
+    color:var(--muted);
+    letter-spacing:0.07em;
   }
 
   @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(16px); }
-    to { opacity: 1; transform: translateY(0); }
+    from { opacity:0; transform:translateY(14px); }
+    to { opacity:1; transform:translateY(0); }
   }
-
-  .card { animation: fadeUp 0.6s ease both; }
-  .card:nth-child(1) { animation-delay: 0.05s; }
-  .card:nth-child(2) { animation-delay: 0.15s; }
-  .card:nth-child(3) { animation-delay: 0.25s; }
-  .card:nth-child(4) { animation-delay: 0.35s; }
-  .card:nth-child(5) { animation-delay: 0.45s; }
-  .card:nth-child(6) { animation-delay: 0.55s; }
+  .card:nth-child(1){animation-delay:.05s}
+  .card:nth-child(2){animation-delay:.12s}
+  .card:nth-child(3){animation-delay:.19s}
+  .card:nth-child(4){animation-delay:.26s}
+  .card:nth-child(5){animation-delay:.33s}
+  .card:nth-child(6){animation-delay:.40s}
+  .card:nth-child(7){animation-delay:.47s}
 </style>
 </head>
 <body>
@@ -322,238 +253,340 @@
 
   <!-- HEADER -->
   <div class="header">
-    <div class="header-left">
+    <div>
       <div class="label-small">Diagnóstico de Perfil Profissional</div>
-      <h1>Mohana</h1>
+      <h1>Mohanna Paiva Figueira</h1>
+      <div class="header-sub">Coordenadora de Jornada do Cliente · desde out/2025</div>
     </div>
     <div class="header-meta">
       <div class="org-tag">Florence</div>
-      <div>Avaliação consultiva</div>
-      <div>Fev 2026</div>
+      <div>Avaliação consultiva interna</div>
+      <div>Liderança: Ivan Pereira de Santana</div>
+      <div>Mar 2026</div>
     </div>
   </div>
 
-  <!-- ROW 1: Radar + Scores -->
-  <div class="grid-2" style="margin-bottom:24px;">
-
-    <!-- Radar -->
+  <!-- ① MAPA DE COMPETÊNCIAS + SCORES -->
+  <div class="section-header"><div class="line"></div><span>01 · Mapa de Competências</span><div class="line"></div></div>
+  <div class="grid-2">
     <div class="card radar-card">
-      <div class="card-title">Mapa de Competências</div>
+      <div class="card-title">Gráfico Aranha — Visão Geral</div>
       <canvas id="radar" width="360" height="300"></canvas>
     </div>
-
-    <!-- Score bars -->
     <div class="card">
       <div class="card-title">Notas por Dimensão</div>
-
       <div class="score-item">
-        <div class="score-header">
-          <span class="score-label">Atendimento Humano</span>
-          <span class="score-value">9.5</span>
-        </div>
+        <div class="score-header"><span class="score-label">Atendimento Humano</span><span class="score-value">9.5</span></div>
+        <div class="score-context">Critérios Florence: 11, 12, 13, 14, 15</div>
         <div class="bar-track"><div class="bar-fill strong" style="width:0%" data-w="95%"></div></div>
       </div>
-
       <div class="score-item">
-        <div class="score-header">
-          <span class="score-label">Empatia & Altruísmo</span>
-          <span class="score-value">9.0</span>
-        </div>
+        <div class="score-header"><span class="score-label">Empatia & Altruísmo</span><span class="score-value">9.0</span></div>
+        <div class="score-context">Critérios Florence: 8, 41, 44</div>
         <div class="bar-track"><div class="bar-fill strong" style="width:0%" data-w="90%"></div></div>
       </div>
-
       <div class="score-item">
-        <div class="score-header">
-          <span class="score-label">Resiliência</span>
-          <span class="score-value">8.5</span>
-        </div>
+        <div class="score-header"><span class="score-label">Resiliência & Engajamento</span><span class="score-value">8.5</span></div>
+        <div class="score-context">Critérios Florence: 1, 2, 4, 40</div>
         <div class="bar-track"><div class="bar-fill strong" style="width:0%" data-w="85%"></div></div>
       </div>
-
       <div class="score-item">
-        <div class="score-header">
-          <span class="score-label">Proatividade</span>
-          <span class="score-value">8.0</span>
-        </div>
+        <div class="score-header"><span class="score-label">Trabalho em Equipe</span><span class="score-value">8.0</span></div>
+        <div class="score-context">Critérios Florence: 6, 7, 8, 9, 10</div>
         <div class="bar-track"><div class="bar-fill mid" style="width:0%" data-w="80%"></div></div>
       </div>
-
       <div class="score-item">
-        <div class="score-header">
-          <span class="score-label">Agilidade de Execução</span>
-          <span class="score-value">5.5</span>
-        </div>
+        <div class="score-header"><span class="score-label">Processos & Agilidade</span><span class="score-value">5.5</span></div>
+        <div class="score-context">Critérios Florence: 32, 33, 35, 36, 50, 51</div>
         <div class="bar-track"><div class="bar-fill mid" style="width:0%" data-w="55%"></div></div>
       </div>
-
       <div class="score-item">
-        <div class="score-header">
-          <span class="score-label">Visão Analítica</span>
-          <span class="score-value">4.0</span>
-        </div>
+        <div class="score-header"><span class="score-label">Visão Analítica</span><span class="score-value">4.0</span></div>
+        <div class="score-context">Critérios Florence: 64, 65, 67</div>
         <div class="bar-track"><div class="bar-fill weak" style="width:0%" data-w="40%"></div></div>
       </div>
-
       <div class="score-item" style="margin-bottom:0">
-        <div class="score-header">
-          <span class="score-label">Comunicação Estratégica</span>
-          <span class="score-value">4.5</span>
-        </div>
+        <div class="score-header"><span class="score-label">Comunicação Estratégica</span><span class="score-value">4.5</span></div>
+        <div class="score-context">Critérios Florence: 26, 27, 28, 29, 30</div>
         <div class="bar-track"><div class="bar-fill weak" style="width:0%" data-w="45%"></div></div>
       </div>
     </div>
-
   </div>
 
-  <!-- ROW 2: Pontos Fortes + Desenvolvimento -->
-  <div class="grid-2" style="margin-bottom:24px;">
-
+  <!-- ② PONTOS FORTES / DESENVOLVIMENTO -->
+  <div class="section-header"><div class="line"></div><span>02 · Forças e Lacunas</span><div class="line"></div></div>
+  <div class="grid-2">
     <div class="card">
       <div class="card-title">Pontos Fortes</div>
       <div class="pill-list">
         <span class="pill positive">Atendimento presencial</span>
-        <span class="pill positive">Ligações e contato direto</span>
+        <span class="pill positive">Contato direto com famílias</span>
         <span class="pill positive">Empatia genuína</span>
-        <span class="pill positive">Relação com familiares</span>
+        <span class="pill positive">Proatividade relacional</span>
         <span class="pill positive">Cultura colaborativa</span>
-        <span class="pill positive">Resiliência</span>
+        <span class="pill positive">Resiliência operacional</span>
         <span class="pill positive">Experiência em volume</span>
-        <span class="pill positive">Naturalidade relacional</span>
+        <span class="pill positive">Naturalidade interpessoal</span>
+        <span class="pill positive">Atendimento de leads</span>
+        <span class="pill positive">Cuidado com o cliente</span>
       </div>
       <div class="quote-block">
-        "Toda vez que ela identifica uma possibilidade de ajudar alguém, ela ajuda. Isso é um ponto muito forte."
+        "Toda vez que ela identifica uma possibilidade de ajudar alguém, ela ajuda — isso é genuíno, não forçado."
       </div>
     </div>
-
     <div class="card">
       <div class="card-title">Pontos de Desenvolvimento</div>
       <div class="pill-list">
-        <span class="pill negative">Análise de dados</span>
+        <span class="pill negative">Letramento em dados</span>
         <span class="pill negative">Uso estratégico de planilhas</span>
         <span class="pill negative">Velocidade de entrega</span>
         <span class="pill negative">Comunicação com executivos</span>
         <span class="pill negative">Visão de negócio</span>
         <span class="pill negative">Gestão de bloqueios</span>
         <span class="pill negative">Postura defensiva sob pressão</span>
+        <span class="pill negative">Raciocínio top-down</span>
+        <span class="pill negative">Estruturação de DRE/indicadores</span>
       </div>
       <div class="quote-block">
-        "Ela tem resultados muito bons, mas não consegue apresentá-los com a camada analítica que a liderança espera."
+        "Tem resultados muito bons, mas não consegue apresentá-los com a camada analítica que a liderança executiva espera."
       </div>
     </div>
-
   </div>
 
-  <!-- ROW 3: Posicionamento -->
-  <div class="card" style="margin-bottom:24px;">
-    <div class="card-title">Posicionamento de Perfil</div>
+  <!-- ③ CARGO x PERFIL -->
+  <div class="section-header"><div class="line"></div><span>03 · Descrição do Cargo × Perfil Atual</span><div class="line"></div></div>
+  <div class="card" style="margin-bottom:20px;">
+    <div class="card-title">Aderência às Principais Atribuições do Cargo</div>
+    <div class="gap-row">
+      <div class="gap-label">Atendimento & Leads</div>
+      <div class="gap-expected">Recepcionar, acolher e encaminhar leads; atendimento engajador e classificação de demandas espontâneas.</div>
+      <div class="gap-status"><span class="badge alto">Alto fit</span></div>
+    </div>
+    <div class="gap-row">
+      <div class="gap-label">Relacionamento com Pacientes</div>
+      <div class="gap-expected">Mapear necessidades de alta, vender soluções adequadas, garantir continuidade de cuidados.</div>
+      <div class="gap-status"><span class="badge alto">Alto fit</span></div>
+    </div>
+    <div class="gap-row">
+      <div class="gap-label">Operação de Produto</div>
+      <div class="gap-expected">Operacionalizar serviços junto à equipe; suporte à coordenação dos fluxos e assistentes.</div>
+      <div class="gap-status"><span class="badge medio">Médio fit</span></div>
+    </div>
+    <div class="gap-row">
+      <div class="gap-label">Estruturação de Negócio</div>
+      <div class="gap-expected">Liderar estruturação da nova unidade, definir processos, fluxos, equipe, políticas de preço e DRE com a VP.</div>
+      <div class="gap-status"><span class="badge baixo">Baixo fit</span></div>
+    </div>
+    <div class="gap-row">
+      <div class="gap-label">Visão Estratégica</div>
+      <div class="gap-expected">Atuar em colaboração direta com a VP de Estratégia; refinar estratégia, desenhar novos produtos, definir planejamento.</div>
+      <div class="gap-status"><span class="badge baixo">Baixo fit</span></div>
+    </div>
+    <div class="gap-row" style="border:none;margin:0">
+      <div class="gap-label">Formação Requerida</div>
+      <div class="gap-expected">Superior em Adm., Gestão em Saúde, Engenharia de Produção ou correlatas. Desejável pós/MBA em Gestão.</div>
+      <div class="gap-status"><span class="badge medio">A verificar</span></div>
+    </div>
+  </div>
+
+  <!-- ④ CRITÉRIOS FLORENCE -->
+  <div class="section-header"><div class="line"></div><span>04 · Diálogo de Desenvolvimento Florence 2025/2026</span><div class="line"></div></div>
+  <div class="card" style="margin-bottom:20px;">
+    <div class="card-title">Avaliação por Dimensão Institucional</div>
+    <table class="fw-table">
+      <thead>
+        <tr>
+          <th style="width:170px">Dimensão</th>
+          <th>Observação</th>
+          <th style="width:90px">Nível</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Engajamento</td>
+          <td class="dim-note">Demonstra alinhamento com valores e comprometimento com atividades. Assume responsabilidade com naturalidade.</td>
+          <td><span class="badge alto">Alto</span></td>
+        </tr>
+        <tr>
+          <td>Trabalho em Equipe</td>
+          <td class="dim-note">Coopera ativamente e compartilha conhecimentos. Auxilia colegas de forma proativa e orgânica.</td>
+          <td><span class="badge alto">Alto</span></td>
+        </tr>
+        <tr>
+          <td>Atendimento ao Cliente</td>
+          <td class="dim-note">Excelência genuína. Atendimento individualizado, proativo e empático — ponto mais forte do perfil.</td>
+          <td><span class="badge alto">Alto</span></td>
+        </tr>
+        <tr>
+          <td>Comunicação Eficaz</td>
+          <td class="dim-note">Boa escuta e comunicação interpessoal. Recebe feedbacks com abertura. Ponto de atenção: clareza e objetividade em contextos executivos.</td>
+          <td><span class="badge medio">Médio</span></td>
+        </tr>
+        <tr>
+          <td>Inovação</td>
+          <td class="dim-note">Adaptável a mudanças e criativa em situações de atendimento. Menor expressão em propostas de processos ou novos produtos.</td>
+          <td><span class="badge medio">Médio</span></td>
+        </tr>
+        <tr>
+          <td>Comunicação Assertiva</td>
+          <td class="dim-note">Não utiliza modelo top-down com consistência. Comunicação orientada à relação, não ao resultado — gap crítico para o cargo atual.</td>
+          <td><span class="badge baixo">Baixo</span></td>
+        </tr>
+        <tr>
+          <td>Processos & Resultados</td>
+          <td class="dim-note">Entrega o resultado, mas com lentidão por excesso de detalhe. Não prioriza nem mensura com clareza. "Feito melhor que perfeito" é desafio ativo.</td>
+          <td><span class="badge baixo">Baixo</span></td>
+        </tr>
+        <tr>
+          <td>Gestão de Mudanças</td>
+          <td class="dim-note">Resiliente e adaptável em nível operacional. Pouca iniciativa para testar novas soluções ou identificar tendências de negócio.</td>
+          <td><span class="badge medio">Médio</span></td>
+        </tr>
+        <tr>
+          <td>Gestão de Pessoas</td>
+          <td class="dim-note">Gera confiança e conexão. Pratica feedback informal. Ainda em desenvolvimento na delegação estruturada e gestão de consequências.</td>
+          <td><span class="badge medio">Médio</span></td>
+        </tr>
+        <tr>
+          <td>Competência Digital</td>
+          <td class="dim-note">Uso básico de ferramentas. Dificuldade em extrair valor estratégico de dados e planilhas. Gap relevante para o cargo.</td>
+          <td><span class="badge baixo">Baixo</span></td>
+        </tr>
+        <tr>
+          <td>Conhecimento do Negócio</td>
+          <td class="dim-note">Boa compreensão operacional da Florence. Limitada visão de impacto sistêmico das ações da área no negócio.</td>
+          <td><span class="badge medio">Médio</span></td>
+        </tr>
+        <tr>
+          <td>Conhecimento da Área</td>
+          <td class="dim-note">Forte em execução de atendimento. Lacuna em metodologias, interpretação de dados e contribuição a decisões estratégicas.</td>
+          <td><span class="badge medio">Médio</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ⑤ POSICIONAMENTO -->
+  <div class="section-header"><div class="line"></div><span>05 · Posicionamento de Perfil</span><div class="line"></div></div>
+  <div class="card" style="margin-bottom:20px;">
+    <div class="card-title">Espectro de Atuação</div>
     <div class="position-track">
       <div class="position-fill"></div>
-      <div class="position-marker" style="left: 25%"></div>
+      <div class="position-marker" style="left:25%"></div>
     </div>
     <div class="position-labels">
       <span>Call Center / Volume</span>
-      <span>Concierge / Relacional</span>
-      <span>Estratégico / Tech</span>
+      <span>Concierge / Relacional ◀ perfil atual</span>
+      <span>Estratégico / Negócio</span>
     </div>
-    <p style="margin-top:16px; font-size:13px; color:#c8bfa8; line-height:1.7;">
-      O perfil de Mohana está posicionado no espectro <strong style="color:var(--accent)">Concierge / Relacional</strong> — onde suas competências são genuinamente excepcionais. Uma função que exija perfil analítico-estratégico ou operação no modelo <em>startup de tecnologia</em> demandaria um desenvolvimento ainda significativo.
+    <p style="margin-top:16px;font-size:12.5px;color:#c8bfa8;line-height:1.75;">
+      O cargo de <strong style="color:var(--accent)">Coordenadora de Jornada do Cliente</strong> exige transitar entre o espectro relacional <em>e</em> o estratégico — especialmente na parceria com a VP de Estratégia para estruturação da nova unidade. Mohanna performa com excelência no polo relacional, mas ainda não alcança consistentemente o polo estratégico exigido pelo cargo em sua totalidade.
     </p>
   </div>
 
-  <!-- ROW 4: Recomendações -->
-  <div class="card">
-    <div class="card-title">Recomendações</div>
+  <!-- ⑥ RECOMENDAÇÕES -->
+  <div class="section-header"><div class="line"></div><span>06 · Recomendações</span><div class="line"></div></div>
 
-    <div class="rec-box">
-      <div class="rec-icon">✦</div>
-      <div class="rec-text">
-        <strong>Posicionar em função Concierge</strong>
-        Para atendimento humano de alta qualidade — leads presenciais, familiares de pacientes, relacionamento — Mohana é a pessoa ideal. Reconhecer e estruturar esse papel formalmente potencializa o que ela já faz de forma natural.
-      </div>
+  <div class="rec-box">
+    <div class="rec-icon">✦</div>
+    <div class="rec-text">
+      <strong>Reconhecer e ativar o diferencial relacional</strong>
+      Para atendimento de leads, familiares e operação de produtos com pacientes, Mohanna é a pessoa ideal. Estruturar formalmente essa trilha como função <em>concierge</em> de alto padrão potencializa onde ela genuinamente brilha e agrega valor real à Florence.
     </div>
+  </div>
 
-    <div class="rec-box">
-      <div class="rec-icon">✦</div>
-      <div class="rec-text">
-        <strong>Desenvolver letramento em dados</strong>
-        Criar uma rotina de reporte simples e estruturada, com templates de planilha que ela possa usar sem fricção, aumentaria sua visibilidade interna e reduziria a exposição a questionamentos da liderança.
-      </div>
+  <div class="rec-box">
+    <div class="rec-icon">✦</div>
+    <div class="rec-text">
+      <strong>Criar rotina de reporte estruturada</strong>
+      Desenvolver templates simples de planilha e relatório semanal para que ela apresente resultados com narrativa — não só dados brutos. Isso reduz exposição a questionamentos executivos e aumenta sua visibilidade interna.
     </div>
+  </div>
 
-    <div class="rec-box warn">
-      <div class="rec-icon">⚠</div>
-      <div class="rec-text">
-        <strong>Atenção ao "perfeccionismo operacional"</strong>
-        O padrão de trabalho muito detalhista reduz agilidade e visibilidade das entregas. Trabalhar o princípio de <em>"feito melhor do que perfeito"</em> como meta de comportamento — com acompanhamento próximo — é prioritário.
-      </div>
+  <div class="rec-box">
+    <div class="rec-icon">✦</div>
+    <div class="rec-text">
+      <strong>Treinar comunicação assertiva (modelo top-down)</strong>
+      Workshops ou mentorias práticas focados no critério 26–31 do Diálogo de Desenvolvimento Florence: comunicação orientada ao resultado, com mensagem principal primeiro, evitando postura defensiva quando questionada.
     </div>
+  </div>
 
-    <div class="rec-box warn">
-      <div class="rec-icon">⚠</div>
-      <div class="rec-text">
-        <strong>Preparar para apresentações executivas</strong>
-        Treinar Mohana a estruturar narrativas de resultado — não só dados brutos — reduzirá a postura defensiva e aumentará sua credibilidade junto à liderança.
-      </div>
+  <div class="rec-box warn">
+    <div class="rec-icon">⚠</div>
+    <div class="rec-text">
+      <strong>Atenção ao "perfeccionismo operacional"</strong>
+      A tendência de prender-se a detalhes reduz agilidade e visibilidade das entregas. Trabalhar o princípio <em>"feito melhor do que perfeito"</em> como comportamento rastreável — com metas de prazo claras — é prioridade de curto prazo.
+    </div>
+  </div>
+
+  <div class="rec-box warn">
+    <div class="rec-icon">⚠</div>
+    <div class="rec-text">
+      <strong>Avaliar fit com a dimensão estratégica do cargo</strong>
+      As atribuições de estruturação de nova unidade, definição de DRE e atuação direta com VP de Estratégia exigem um perfil analítico que ainda está em desenvolvimento. Recomenda-se definir metas claras de evolução nessa direção, com prazo de reavaliação em 6 meses.
     </div>
   </div>
 
   <footer>
-    <span>Florence · Diagnóstico Interno</span>
-    <span>Uso confidencial · Fevereiro 2026</span>
+    <span>Florence · Diagnóstico Interno Confidencial</span>
+    <span>Coordenação de Jornada do Cliente · Mar 2026</span>
   </footer>
 
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
 <script>
-// Radar Chart
 const ctx = document.getElementById('radar').getContext('2d');
 new Chart(ctx, {
   type: 'radar',
   data: {
     labels: [
-      'Atendimento\nHumano',
-      'Empatia &\nAltruísmo',
-      'Resiliência',
-      'Proatividade',
-      'Agilidade de\nExecução',
-      'Visão\nAnalítica',
-      'Comunicação\nEstratégica'
+      'Atendimento\nHumano','Empatia &\nAltruísmo','Resiliência &\nEngajamento',
+      'Trabalho em\nEquipe','Processos &\nAgilidade','Visão\nAnalítica','Comunicação\nEstratégica'
     ],
-    datasets: [{
-      label: 'Mohana',
-      data: [9.5, 9.0, 8.5, 8.0, 5.5, 4.0, 4.5],
-      backgroundColor: 'rgba(201,168,76,0.15)',
-      borderColor: 'rgba(201,168,76,0.85)',
-      borderWidth: 2,
-      pointBackgroundColor: '#c9a84c',
-      pointBorderColor: '#0f0e0c',
-      pointBorderWidth: 2,
-      pointRadius: 5,
-    }]
+    datasets: [
+      {
+        label: 'Mohanna (atual)',
+        data: [9.5, 9.0, 8.5, 8.0, 5.5, 4.0, 4.5],
+        backgroundColor: 'rgba(201,168,76,0.13)',
+        borderColor: 'rgba(201,168,76,0.85)',
+        borderWidth: 2,
+        pointBackgroundColor: '#c9a84c',
+        pointBorderColor: '#0f0e0c',
+        pointBorderWidth: 2,
+        pointRadius: 5,
+      },
+      {
+        label: 'Expectativa do Cargo',
+        data: [8.5, 7.5, 8.0, 8.0, 8.0, 8.0, 8.5],
+        backgroundColor: 'rgba(126,184,212,0.07)',
+        borderColor: 'rgba(126,184,212,0.45)',
+        borderWidth: 1.5,
+        borderDash: [4,3],
+        pointBackgroundColor: 'rgba(126,184,212,0.6)',
+        pointBorderColor: '#0f0e0c',
+        pointBorderWidth: 1,
+        pointRadius: 3,
+      }
+    ]
   },
   options: {
     responsive: false,
     scales: {
       r: {
-        min: 0,
-        max: 10,
-        ticks: {
-          stepSize: 2,
-          color: 'rgba(120,115,105,0.6)',
-          font: { size: 9, family: 'DM Sans' },
-          backdropColor: 'transparent',
-        },
-        grid: { color: 'rgba(46,43,38,0.8)' },
-        angleLines: { color: 'rgba(46,43,38,0.6)' },
-        pointLabels: {
-          color: '#9e9587',
-          font: { size: 10.5, family: 'DM Sans', weight: '400' },
-        }
+        min:0, max:10,
+        ticks: { stepSize:2, color:'rgba(120,115,105,0.5)', font:{size:9,family:'DM Sans'}, backdropColor:'transparent' },
+        grid: { color:'rgba(46,43,38,0.8)' },
+        angleLines: { color:'rgba(46,43,38,0.6)' },
+        pointLabels: { color:'#9e9587', font:{size:10.5,family:'DM Sans',weight:'400'} }
       }
     },
     plugins: {
-      legend: { display: false },
+      legend: {
+        display:true,
+        position:'bottom',
+        labels: { color:'#7a7468', font:{size:10,family:'DM Sans'}, boxWidth:10, padding:16 }
+      }
     }
   }
 });
@@ -561,7 +594,6 @@ new Chart(ctx, {
 // Animate bars
 setTimeout(() => {
   document.querySelectorAll('.bar-fill').forEach(bar => {
-    bar.style.transition = 'width 1.2s cubic-bezier(.16,1,.3,1)';
     bar.style.width = bar.dataset.w;
   });
 }, 300);
